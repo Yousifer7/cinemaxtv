@@ -312,7 +312,6 @@
 <footer>
   <div>CineMax TV &mdash; جميع الحقوق محفوظة &copy; <span id="year">2026</span></div>
   <div class="s">تطبيق غير رسمي ولا ينتمي لـ "شبكتي". لا نستضيف أي محتوى.</div>
-  <div class="s"><a href="privacy.html">سياسة الخصوصية</a> · <a href="privacy.html#en" lang="en">Privacy Policy</a></div>
 </footer>
 
 <script>
@@ -537,12 +536,31 @@
     };
     show();
     $('btnDl').addEventListener('click', function(){
-      var once = 'cmx_dl_' + (code || 0);
-      try{ if(sessionStorage.getItem(once)) return; sessionStorage.setItem(once, '1'); }catch(e){}
+      // كل متصفح يُحسب مرة واحدة لكل إصدار (لا مرة في كل زيارة): رقم عشوائي مجهول يبقى في المتصفح،
+      // والسيرفر يرفض تكرار (الرقم، الإصدار) حتى لو مُسح التخزين وأُعيد الرقم نفسه
+      var once = 'cmx_dl_' + (code || 0), cid = '', kind = 'new';
+      // «تحديث» أم «جديد»؟ — جاء من إشعار التحديث داخل التطبيق (?u=1)، أو حمّل هذا المتصفح إصداراً آخر من قبل
+      if(/[?&]u=1(&|$)/.test(location.search)) kind = 'update';
+      try{
+        if(localStorage.getItem(once)) return;
+        for(var i = 0; i < localStorage.length; i++){
+          var key = localStorage.key(i) || '';
+          if(/^cmx_dl_\d+$/.test(key) && key !== once) kind = 'update';
+        }
+        cid = localStorage.getItem('cmx_cid') || '';
+        if(!cid){
+          var r = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(r);
+          cid = Array.prototype.map.call(r, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+          localStorage.setItem('cmx_cid', cid);
+        }
+        localStorage.setItem(once, '1');
+      }catch(e){}
       var h = {}; for(var k in H) h[k] = H[k]; h['Prefer'] = 'return=minimal';
+      var row = { version_code: code ? Number(code) : null, kind: kind };
+      if(cid) row.client_id = cid;
       try{
         fetch(url + '/rest/v1/downloads', { method:'POST', headers:h, keepalive:true,
-          body: JSON.stringify({ version_code: code ? Number(code) : null }) })
+          body: JSON.stringify(row) })
           .then(function(){ setTimeout(show, 600); }).catch(function(){});
       }catch(e){}
     });
