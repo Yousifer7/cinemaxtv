@@ -101,6 +101,10 @@
   details.old ul{list-style:none;display:flex;flex-direction:column;gap:7px}
   details.old li{font-size:13.5px;color:var(--muted);padding-right:14px;position:relative}
   details.old li::before{content:'';position:absolute;right:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+  details.old .vdl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  details.old .vdl a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--surface2);border:1px solid var(--border2);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+  details.old .vdl a:hover,details.old .vdl a:focus{border-color:#fff}
+  details.old .vdl small{flex:1 1 220px;font-size:12px;color:var(--muted);line-height:1.6}
 
   /* ── جولة في التطبيق: أقسام بالأعلى، وصور القسم تحتها ── */
   .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
@@ -382,7 +386,12 @@
     var h = (d.history || []).filter(function(x){ return x && x.changes && x.changes.length; });
     $('history').innerHTML = h.map(function(x){
       return '<details class="old"><summary><span>الإصدار ' + esc(x.version_name || '') + '</span><span style="color:var(--muted);font-weight:400;font-size:13px">' + esc(fmtDate(x.date)) + '</span></summary>' +
-        '<div class="in"><ul>' + x.changes.map(function(c){ return '<li>' + esc(c.title) + '</li>'; }).join('') + '</ul></div></details>';
+        '<div class="in"><ul>' + x.changes.map(function(c){ return '<li>' + esc(c.title) + '</li>'; }).join('') + '</ul>' +
+        (x.apk ? '<div class="vdl"><a href="' + esc(x.apk) + '" download>' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>' +
+          'تحميل الإصدار <bdi>' + esc(x.version_name || '') + '</bdi>' + (x.size_mb ? ' · <bdi dir="ltr">' + esc(x.size_mb) + ' MB</bdi>' : '') + '</a>' +
+          '<small>لتثبيت إصدار أقدم احذف التطبيق الحالي أولاً، فأندرويد لا يسمح بالتثبيت فوق إصدار أحدث. ويُحذف معه ما حُفظ على الجهاز فقط (السجل غير المتزامن والإعدادات).</small></div>' : '') +
+        '</div></details>';
     }).join('');
 
     tour(d);
@@ -398,7 +407,7 @@
   // ── جولة في التطبيق ──
   // الصور من site.json: { src, caption, section } — section يحدده لوحة CineMax Admin. بلا section → «صور أخرى».
   // الترتيب: shot_sections من site.json إن وُجدت، ثم الترتيب الافتراضي، ثم أي قسم جديد بحسب ظهوره.
-  var ORDER = ['الرئيسية','البحث','صفحة العمل','المشغّل','الأقسام','مكتبتي','الإعدادات'];
+  var ORDER = ['الرئيسية','رمضان','البحث','صفحة العمل','المشغّل','الأقسام','مكتبتي','الإعدادات'];
   function tour(d){
     var list = (d.shots || []).filter(function(s){ return s && s.src; });
     if(!list.length) return;
