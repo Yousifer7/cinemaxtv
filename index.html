@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CineMax TV — تحميل التطبيق</title>
-<meta name="description" content="تطبيق مشاهدة أفلام ومسلسلات لشاشات Android TV، معتمد على سيرفر سينمانا. حمّل آخر إصدار وثبّته بخطوات بسيطة.">
+<title>CineMax — تحميل التطبيق للتلفاز والهاتف</title>
+<meta name="description" content="CineMax: تطبيق مشاهدة أفلام ومسلسلات للتلفاز (Android TV) وللهاتف، معتمد على سيرفر سينمانا. حمّل آخر إصدار وثبّته بخطوات بسيطة.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CineMax TV — تحميل التطبيق">
-<meta property="og:description" content="أفلام ومسلسلات على شاشة التلفاز بواجهة مصممة للريموت. حمّل آخر إصدار من هنا.">
-<meta property="og:image" content="https://yousifer7.github.io/cinemaxtv/logo.png">
+<meta property="og:title" content="CineMax — للتلفاز والهاتف">
+<meta property="og:description" content="أفلام ومسلسلات على التلفاز والهاتف. حمّل آخر إصدار من هنا.">
+<meta property="og:image" content="https://yousifer7.github.io/cinemaxtv/logo.png?v=2">
 <meta property="og:url" content="https://yousifer7.github.io/cinemaxtv/">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
   .hero{text-align:center;padding:56px 0 28px;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(229,9,20,.16),transparent 70%)}
   .logo{width:104px;height:104px;margin:0 auto 22px;border-radius:26px;background:var(--surface2);border:1px solid var(--border);display:grid;place-items:center;position:relative}
   .logo::after{content:'';position:absolute;inset:-5px;border-radius:31px;border:1px solid rgba(229,9,20,.3)}
-  .logo img{width:72px;height:72px;border-radius:18px}
+  .logo img{width:102px;height:102px;border-radius:25px}
   h1{font-size:38px;font-weight:700;letter-spacing:-.3px}
   .ver{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:rgba(229,9,20,.12);border:1px solid rgba(229,9,20,.32);color:#ff5c66;font-size:14px;font-weight:600;padding:5px 14px;border-radius:100px}
   .ver::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red)}
@@ -195,31 +195,103 @@
   @media (hover:none){ .nav{opacity:.9} }
   /* شاشات التلفاز والحاسوب الكبيرة: مساحة أوسع للصور */
   @media (min-width:1200px){ #shots{margin-left:-90px;margin-right:-90px} .thumb{flex-basis:140px} }
+  /* ── شريط علوي: الشعار + مبدّل التلفاز/الهاتف ── */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  .topbar.scrolled{border-bottom-color:var(--border)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.2px}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand b{color:var(--red)}
+  .switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:4px}
+  .switch .knob{position:absolute;top:4px;bottom:4px;right:4px;width:calc(50% - 4px);border-radius:100px;background:#fff;box-shadow:0 4px 16px -6px rgba(255,255,255,.35);transition:transform .35s cubic-bezier(.3,.9,.3,1)}
+  .switch[data-app="phone"] .knob{transform:translateX(-100%)}
+  .switch button{position:relative;z-index:1;font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:100px;padding:7px 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:color .3s;white-space:nowrap}
+  .switch button svg{width:17px;height:17px}
+  .switch button[aria-pressed="true"]{color:#0a0a0a}
+  .switch button:focus{outline-offset:1px}
+
+  /* اقتراح الجهاز */
+  .detect{display:inline-flex;align-items:center;gap:8px;margin:0 auto 18px;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:5px 6px 5px 12px;border-radius:100px}
+  .detect i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+  .detect button{font:inherit;font-size:12.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:0;border-radius:100px;padding:3px 11px;cursor:pointer}
+  .detect button:hover,.detect button:focus{background:var(--red)}
+
+  /* انتقال سلس بين التطبيقين */
+  #view{transition:opacity .28s ease,transform .28s ease}
+  #view.out{opacity:0;transform:translateY(8px)}
+
+  .hero .logo .dev{position:absolute;bottom:-8px;left:-8px;width:36px;height:36px;border-radius:11px;background:var(--red);display:grid;place-items:center;border:3px solid var(--bg);z-index:1}
+  .hero .logo .dev svg{width:18px;height:18px;color:#fff}
+  .btn-dl[aria-disabled="true"],.btn-dl[aria-disabled="true"]:focus,.btn-dl[aria-disabled="true"]:hover{transform:none;background:var(--surface2);border-color:var(--border2);color:var(--muted);pointer-events:none}
+  .soon{display:inline-block;margin-top:12px;font-size:13px;color:var(--muted)}
+
+  /* ميزات */
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 15px;transition:border-color .2s,transform .2s}
+  .feat:hover{border-color:var(--border2);transform:translateY(-2px)}
+  .feat .fi{width:38px;height:38px;border-radius:11px;background:rgba(229,9,20,.12);color:#ff5c66;display:grid;place-items:center;font-size:19px}
+  .feat .ft{font-weight:600;font-size:15px;margin-top:10px}
+  .feat .fd{font-size:13px;color:var(--muted);margin-top:3px}
+
+  /* الطرف الآخر: بطاقة صغيرة تدعو للتطبيق الثاني */
+  .other{display:flex;align-items:center;gap:16px;margin-top:46px;background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:18px;padding:18px 20px;cursor:pointer;text-align:start;width:100%;font:inherit;color:inherit}
+  .other:hover,.other:focus{border-color:var(--border2)}
+  .other .oi{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.06);display:grid;place-items:center;flex-shrink:0}
+  .other .oi svg{width:24px;height:24px}
+  .other .ot{font-weight:700;font-size:16px}
+  .other .od{font-size:13px;color:var(--muted);margin-top:2px}
+  .other .oa{margin-inline-start:auto;color:var(--muted);font-size:22px}
+
+  /* صور الهاتف عمودية */
+  .stage.portrait{max-width:360px;margin:0 auto}
+  .stage.portrait .screen{aspect-ratio:9/19.5}
+  .stage.portrait .screen img{object-fit:cover}
+  .thumbs.portrait .thumb{flex-basis:62px;aspect-ratio:9/19.5}
+
+  @media (max-width:560px){
+    .brand span{display:none}
+    .switch button{padding:7px 12px;font-size:13.5px}
+    .other .oa{display:none}
+  }
 </style>
 </head>
 <body>
 
+<div class="topbar" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="brand"><img src="logo.png?v=2" alt="" width="30" height="30"><span>Cine<b>Max</b></span></a>
+    <div class="switch" id="switch" data-app="tv" role="group" aria-label="اختر التطبيق">
+      <i class="knob" aria-hidden="true"></i>
+      <button data-app="tv" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>التلفاز</button>
+      <button data-app="phone" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>الهاتف</button>
+    </div>
+  </div>
+</div>
+
+<div id="view">
 <header class="hero">
   <div class="wrap">
-    <div class="logo"><img src="logo.png" alt="شعار CineMax TV" width="72" height="72"></div>
-    <h1>CineMax TV</h1>
+    <div class="detect hide" id="detect"><i></i><span id="detectText"></span><button id="detectBtn"></button></div>
+    <div class="logo"><img src="logo.png?v=2" alt="شعار CineMax" width="102" height="102"><span class="dev" id="heroDev"></span></div>
+    <h1 id="appName">CineMax TV</h1>
     <div class="ver" id="ver">الإصدار …</div>
-    <p class="tag">أفلام ومسلسلات على شاشة التلفاز، بواجهة مصممة للريموت<br>معتمد بالكامل على سيرفر سينمانا</p>
+    <p class="tag" id="tag"></p>
     <span class="unofficial">تطبيق غير رسمي ولا ينتمي لـ "شبكتي"</span>
 
     <div class="dl">
-      <a id="btnDl" class="btn-dl" href="CineMaxTV.apk" download autofocus>
+      <a id="btnDl" class="btn-dl" href="CineMaxTV.apk" download>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="dlText">تحميل التطبيق</span>
       </a>
-      <div class="dl-meta">عدد مرات التحميل: <b id="count">…</b></div>
+      <div class="dl-meta" id="dlMeta">عدد مرات التحميل: <b id="count">…</b></div>
+      <span class="soon hide" id="soon"></span>
       <a id="prev" class="prev hide" href="#" download></a>
     </div>
 
     <div class="stats">
       <div class="stat"><div class="v" id="sVer">…</div><div class="l">الإصدار</div></div>
       <div class="stat"><div class="v" id="sSize">…</div><div class="l">الحجم</div></div>
-      <div class="stat"><div class="v" id="sReq">Android 5+</div><div class="l">المتطلبات</div></div>
+      <div class="stat"><div class="v" id="sReq">…</div><div class="l">المتطلبات</div></div>
       <div class="stat"><div class="v" id="sDate">…</div><div class="l">آخر تحديث</div></div>
     </div>
   </div>
@@ -227,22 +299,24 @@
 
 <main class="wrap">
 
+  <section id="featSec">
+    <div class="lbl">لماذا CineMax</div>
+    <h2 id="featTitle">كل ما تحتاجه للمشاهدة</h2>
+    <div style="height:16px"></div>
+    <div class="feats" id="feats"></div>
+  </section>
+
   <section id="install">
     <div class="lbl">التثبيت</div>
-    <h2>ثبّته على التلفاز في دقيقة</h2>
-    <p class="sub">أسهل طريقة عبر تطبيق Downloader المجاني من متجر التلفاز</p>
+    <h2 id="instTitle"></h2>
+    <p class="sub" id="instSub"></p>
     <div style="height:16px"></div>
     <div class="code hide" id="codeBox">
       <div class="n" id="codeNum"></div>
       <div class="t">افتح <b>Downloader</b> على التلفاز، واكتب هذا الرمز في خانة الرابط ثم اضغط <b>Go</b> — تفتح هذه الصفحة مباشرة.</div>
     </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><div class="st">ثبّت Downloader</div><div class="sd">من متجر Google Play على التلفاز، ابحث عن Downloader (أيقونة برتقالية).</div></div>
-      <div class="step"><div class="num">2</div><div class="st">افتح هذه الصفحة</div><div class="sd">اكتب رمز هذه الصفحة، أو رابطها، في خانة Downloader ثم اضغط Go.</div></div>
-      <div class="step"><div class="num">3</div><div class="st">اضغط «تحميل التطبيق»</div><div class="sd">إن طُلب منك، اسمح لـ Downloader بتثبيت التطبيقات من مصادر غير معروفة.</div></div>
-      <div class="step"><div class="num">4</div><div class="st">ثبّت وابدأ</div><div class="sd">اضغط «تثبيت» ثم «فتح». يظهر التطبيق بعدها في قائمة تطبيقات التلفاز.</div></div>
-    </div>
-    <div class="note"><b style="color:#fff">للتحديث:</b> ثبّت النسخة الجديدة فوق القديمة مباشرة، دون حذفها — يبقى سجل مشاهدتك وحسابك وإعداداتك كما هي. والتطبيق نفسه يخبرك عند صدور إصدار جديد.</div>
+    <div class="steps" id="steps"></div>
+    <div class="note" id="instNote"></div>
   </section>
 
   <section id="news">
@@ -259,7 +333,7 @@
       <div><div class="lbl">من داخل التطبيق</div><h2>جولة في التطبيق</h2><p class="sub">اختر قسماً لترى صوره</p></div>
     </div>
     <div class="tabs" id="tourTabs" role="tablist" aria-label="أقسام التطبيق"></div>
-    <div class="stage">
+    <div class="stage" id="tourStage">
       <div class="screen" id="tourScreen" tabindex="0" role="group" aria-roledescription="عرض صور" aria-label="صور القسم — الأسهم للتنقل، Enter للتكبير">
         <img id="tourA" alt=""><img id="tourB" alt="">
         <div class="spin"><i></i></div>
@@ -272,14 +346,6 @@
     </div>
   </section>
 
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="الصورة بحجم كامل">
-    <button class="x" id="lbX" aria-label="إغلاق">✕</button>
-    <button class="nav prev" id="lbPrev" aria-label="الصورة السابقة" style="right:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-    <img id="lbImg" alt="">
-    <button class="nav next" id="lbNext" aria-label="الصورة التالية" style="left:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <div class="lc" id="lbCap"></div>
-  </div>
-
   <section id="faqSec">
     <div class="lbl">أسئلة شائعة</div>
     <h2>قبل أن تسأل</h2>
@@ -287,6 +353,19 @@
     <div class="faq" id="faq"></div>
   </section>
 
+  <button class="other" id="other"><span class="oi" id="otherIcon"></span><span><span class="ot" id="otherTitle"></span><span class="od" id="otherDesc" style="display:block"></span></span><span class="oa" aria-hidden="true">&#8592;</span></button>
+</main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="الصورة بحجم كامل">
+  <button class="x" id="lbX" aria-label="إغلاق">✕</button>
+  <button class="nav prev" id="lbPrev" aria-label="الصورة السابقة" style="right:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <img id="lbImg" alt="">
+  <button class="nav next" id="lbNext" aria-label="الصورة التالية" style="left:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="lc" id="lbCap"></div>
+</div>
+
+<main class="wrap">
   <section id="contact">
     <div class="lbl">تواصل معنا</div>
     <h2>اقتراح أو مشكلة؟</h2>
@@ -314,7 +393,7 @@
 </main>
 
 <footer>
-  <div>CineMax TV &mdash; جميع الحقوق محفوظة &copy; <span id="year">2026</span></div>
+  <div>CineMax &mdash; جميع الحقوق محفوظة &copy; <span id="year">2026</span></div>
   <div class="s">تطبيق غير رسمي ولا ينتمي لـ "شبكتي". لا نستضيف أي محتوى.</div>
 </footer>
 
@@ -322,7 +401,6 @@
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
-  var NS = 'CineMaxTV_Yousifer7';
   var ICONS = {
     'new':    '<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
     'fix':    '<path d="M20 6L9 17l-5-5"/>',
@@ -330,14 +408,81 @@
     'design': '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/>'
   };
   var TAGS = { 'new':'جديد', 'fix':'إصلاح', 'update':'تحسين', 'design':'تصميم' };
-  var FAQ = [
-    ['هل التطبيق مجاني؟', 'نعم، مجاني بالكامل.'],
+  var DEV = { tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>', phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>' };
+
+  // ── ما يخص كل تطبيق (النصوص الثابتة؛ الإصدار وما الجديد والصور تأتي من site.json) ──
+  // أسئلة مشتركة بين التطبيقين (تستبدلها faq_common في site.json إن وُجدت)
+  var FAQ_COMMON = [
+    ['هل التطبيق مجاني؟', 'نعم، مجاني بالكامل وبلا إعلانات.'],
     ['هل أحتاج حساباً في سينمانا؟', 'لا للمشاهدة. الحساب يفيد في مزامنة سجل المشاهدة وقوائمك (المفضلة وأشاهده لاحقاً) مع موقع سينمانا.'],
-    ['على أي أجهزة يعمل؟', 'أجهزة Android TV وGoogle TV وأجهزة TV Box بأندرويد 5 فأحدث. واجهته مصممة للريموت، فاستعماله على الهاتف ليس مريحاً.'],
     ['الأعمال لا تظهر أو التشغيل لا يبدأ، ما الحل؟', 'غالباً المشكلة من سيرفر سينمانا أو من الاتصال. رسالة الخطأ في التطبيق تبيّن المصدر. انتظر قليلاً ثم أعد المحاولة، وإن استمرت راسلنا.'],
-    ['ظهر لي رمز بعد توقف التطبيق، ماذا أفعل؟', 'أرسل الرمز لنا على تيليغرام. تجده أيضاً في: الإعدادات ← النظام ← سجل الأعطال.'],
-    ['كيف أحدّث التطبيق؟', 'يظهر لك إشعار داخل التطبيق عند صدور تحديث. حمّل النسخة الجديدة من هذه الصفحة وثبّتها فوق القديمة — لن تفقد شيئاً.']
+    ['كيف أحدّث التطبيق؟', 'حمّل النسخة الجديدة من هذه الصفحة وثبّتها فوق القديمة مباشرة — لن تفقد شيئاً.']
   ];
+  var APPS = {
+    tv: {
+      name: 'CineMax TV', title: 'CineMax TV — تحميل التطبيق', apk: 'CineMaxTV.apk', req: 'Android 5+',
+      tag: 'أفلام ومسلسلات على شاشة التلفاز، بواجهة مصممة للريموت<br>معتمد بالكامل على سيرفر سينمانا',
+      feats: [
+        ['🎬', 'واجهة للريموت', 'تنقّل سريع ومريح بأزرار الريموت فقط.'],
+        ['⏭️', 'تخطّي المقدمة والنهاية', 'وتوقيتات دقيقة للرقابة العائلية.'],
+        ['📥', 'تحميل للمشاهدة بلا إنترنت', 'احفظ الحلقات على التلفاز وشاهدها لاحقاً.'],
+        ['📱', 'اربطه بهاتفك', 'أرسل أي عمل من الهاتف للتلفاز، واستعمل الهاتف كريموت.'],
+        ['👥', 'رومات المشاهدة', 'شاهد مع أصدقائك بنفس اللحظة، مع دردشة وصوت.'],
+        ['🎞️', 'سلاسل وقوائم وشبكات', 'أجزاء كل سلسلة بالترتيب، وأفضل 250 على IMDb، وأعمال كل شبكة.'],
+      ['💬', 'ترجمة على ذوقك', 'أنماط وألوان جاهزة، وبحث عن الترجمة في الإنترنت.'],
+      ['⭐', 'تقييمات من عدة مواقع', 'وصفحات للممثلين وأدوارهم.'],
+      ['🌐', 'قصص مترجمة للعربية', 'قصص الأعمال وسير الممثلين.'],
+        ['🚫', 'بلا إعلانات', 'مجاني بالكامل.']
+      ],
+      instTitle: 'ثبّته على التلفاز في دقيقة',
+      instSub: 'أسهل طريقة عبر تطبيق Downloader المجاني من متجر التلفاز',
+      steps: [
+        ['ثبّت Downloader', 'من متجر Google Play على التلفاز، ابحث عن Downloader (أيقونة برتقالية).'],
+        ['افتح هذه الصفحة', 'اكتب رمز هذه الصفحة، أو رابطها، في خانة Downloader ثم اضغط Go.'],
+        ['اضغط «تحميل التطبيق»', 'إن طُلب منك، اسمح لـ Downloader بتثبيت التطبيقات من مصادر غير معروفة.'],
+        ['ثبّت وابدأ', 'اضغط «تثبيت» ثم «فتح». يظهر التطبيق بعدها في قائمة تطبيقات التلفاز.']
+      ],
+      note: '<b style="color:#fff">للتحديث:</b> ثبّت النسخة الجديدة فوق القديمة مباشرة، دون حذفها — يبقى سجل مشاهدتك وحسابك وإعداداتك كما هي. والتطبيق نفسه يخبرك عند صدور إصدار جديد.',
+      faq: [
+        ['على أي أجهزة يعمل؟', 'أجهزة Android TV وGoogle TV وأجهزة TV Box بأندرويد 5 فأحدث. واجهته مصممة للريموت؛ وللهاتف تطبيق خاص من زر «الهاتف» بالأعلى.'],
+        ['ظهر لي رمز بعد توقف التطبيق، ماذا أفعل؟', 'أرسل الرمز لنا على تيليغرام. تجده أيضاً في: الإعدادات ← النظام ← سجل الأعطال.']
+      ],
+      sections: ['الرئيسية','رمضان','البحث','صفحة العمل','المشغّل','الأقسام','مكتبتي','الإعدادات'],
+      other: ['CineMax للهاتف', 'نفس مكتبتك وسجلك على هاتفك، ويتحكم بالتلفاز']
+    },
+    phone: {
+      name: 'CineMax', title: 'CineMax للهاتف — تحميل التطبيق', apk: 'CineMaxPhone.apk', req: 'Android 8+',
+      tag: 'أفلام ومسلسلات في جيبك، بتصميم مريح للمس<br>معتمد بالكامل على سيرفر سينمانا',
+      feats: [
+        ['🎬', 'مشغّل كامل', 'إيماءات للصوت والإضاءة، تخطّي المقدمة، وجودة تختارها.'],
+        ['📥', 'التحميلات', 'احفظ الأفلام والحلقات وشاهدها بلا إنترنت.'],
+        ['📺', 'تحكّم بالتلفاز', 'أرسل أي عمل لتطبيق التلفاز، واستعمل هاتفك كريموت.'],
+        ['👥', 'رومات المشاهدة', 'شاهد مع أصدقائك بنفس اللحظة، مع دردشة وصوت.'],
+        ['🎲', 'اختر لي', 'محتار؟ اختر مودك أو التصنيف ودعه يختار لك.'],
+      ['🎞️', 'سلاسل وقوائم وشبكات', 'أجزاء كل سلسلة بالترتيب، وأفضل 250 على IMDb.'],
+      ['💬', 'ترجمة على ذوقك', 'أنماط وألوان جاهزة، وبحث عن الترجمة في الإنترنت.'],
+        ['🔄', 'نفس حسابك', 'سجلك وقوائمك متزامنة مع سينمانا والتلفاز.'],
+      ['📊', 'إحصاءاتك', 'وقت مشاهدتك وعاداتك وتصنيفاتك.'],
+        ['🚫', 'بلا إعلانات', 'مجاني بالكامل.']
+      ],
+      instTitle: 'ثبّته على هاتفك في دقيقة',
+      instSub: 'التطبيق ليس على متجر Google Play، فيُثبّت من الملف مباشرة',
+      steps: [
+        ['اضغط «تحميل التطبيق»', 'من متصفح الهاتف. إن ظهر تحذير أن الملف قد يكون ضاراً، اختر «تنزيل على أي حال».'],
+        ['افتح الملف', 'من إشعار اكتمال التنزيل، أو من تطبيق «الملفات» ← التنزيلات.'],
+        ['اسمح بالتثبيت', 'إن طُلب منك، فعّل «السماح من هذا المصدر» للمتصفح ثم ارجع.'],
+        ['ثبّت وابدأ', 'اضغط «تثبيت». إن ظهر Play Protect اختر «تفاصيل أكثر» ← «التثبيت على أي حال».']
+      ],
+      note: '<b style="color:#fff">للتحديث:</b> ثبّت النسخة الجديدة فوق القديمة مباشرة، دون حذفها — تبقى تحميلاتك وحسابك وإعداداتك كما هي.',
+      faq: [
+        ['على أي أجهزة يعمل؟', 'هواتف وأجهزة أندرويد اللوحية بأندرويد 8 فأحدث.'],
+        ['هل يوجد للآيفون؟', 'ليس حالياً — التطبيق لأندرويد فقط.'],
+        ['كيف أربطه بالتلفاز؟', 'ثبّت CineMax TV على التلفاز، ثم من الهاتف: حسابي ← ربط التلفاز ← امسح الرمز الظاهر على التلفاز.']
+      ],
+      sections: ['الرئيسية','الأقسام','البحث','صفحة العمل','المشغّل','الرومات','التحميلات','قوائمي','حسابي'],
+      other: ['CineMax TV', 'تطبيق التلفاز بواجهة مصممة للريموت']
+    }
+  };
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmtDate(s){
@@ -347,10 +492,9 @@
     return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
   }
   function shortDate(s){
-    var d = new Date((s||'') + 'T12:00:00'); if(isNaN(d)) return s || '…';
+    var d = new Date((s||'') + 'T12:00:00'); if(isNaN(d)) return s || '—';
     return d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear();
   }
-
   function item(c){
     var t = ICONS[c.type] ? c.type : 'new';
     return '<div class="item t-' + t + '"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[t] + '</svg></div>' +
@@ -358,31 +502,77 @@
       '<span class="pill">' + TAGS[t] + '</span></div>';
   }
 
-  function render(d){
-    var v = d.version_name || '';
-    var code = d.version_code || '';
-    var apk = (d.apk || 'CineMaxTV.apk') + (code ? '?v=' + code : '');
-    $('ver').textContent = 'الإصدار ' + (v || '…');
-    $('btnDl').href = apk;
-    $('dlText').textContent = 'تحميل التطبيق' + (v ? ' — v' + v : '');
+  // ── أي جهاز؟ ──
+  // تلفاز: أندرويد بلا «Mobile» ولا لمس، أو علامات التلفاز المعروفة (Downloader، Fire TV، BRAVIA…)
+  function detect(){
+    var ua = navigator.userAgent || '';
+    var touch = (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+    if(/Android TV|AndroidTV|GoogleTV|BRAVIA|AFT[A-Z]|SMART-TV|SmartTV|Tizen|Web0S|webOS|HbbTV|NetCast|Aquos|CrKey|\bTV\b/i.test(ua)) return 'tv';
+    if(/Android/i.test(ua)) return (/Mobile/i.test(ua) || touch) ? 'phone' : 'tv';
+    if(/iPhone|iPad|iPod/i.test(ua)) return 'phone';
+    return 'desktop';
+  }
+  var device = detect();
+  function initialApp(){
+    var q = /[?&#]app=(tv|phone)\b/.exec(location.search + location.hash) || /#(tv|phone)\b/.exec(location.hash);
+    if(q) return { app: q[1], why: 'link' };
+    if(device === 'tv' || device === 'phone') return { app: device, why: 'device' };
+    var saved = ''; try{ saved = localStorage.getItem('cmx_app') || ''; }catch(e){}
+    if(saved === 'tv' || saved === 'phone') return { app: saved, why: 'saved' };
+    return { app: 'tv', why: 'default' };
+  }
+
+  var DATA = null, app = 'tv', tourApi = null;
+  function appData(a){
+    var d = DATA || {};
+    if(a === 'phone') return d.phone || {};
+    return d;
+  }
+
+  function render(){
+    var A = APPS[app], d = appData(app), v = d.version_name || '', code = d.version_code || '';
+    var ready = app === 'tv' || !!(d.apk && v);
+    document.title = A.title;
+    $('appName').textContent = A.name;
+    $('heroDev').innerHTML = DEV[app];
+    $('tag').innerHTML = A.tag;
+    $('ver').textContent = ready ? 'الإصدار ' + (v || '…') : 'قريباً';
+    var btn = $('btnDl');
+    btn.href = ready ? (d.apk || A.apk) + (code ? '?v=' + code : '') : '#';
+    btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+    $('dlText').textContent = ready ? 'تحميل التطبيق' + (v ? ' — v' + v : '') : 'قريباً';
+    $('soon').textContent = 'تطبيق الهاتف في مراحله الأخيرة — تابع قناة التطبيق على تيليغرام ليصلك موعد إطلاقه.';
+    $('soon').classList.toggle('hide', ready);
+    $('dlMeta').classList.toggle('hide', !ready);
     $('sVer').textContent = v || '—';
     $('sSize').textContent = d.size_mb ? d.size_mb + ' MB' : '—';
-    $('sReq').textContent = d.min_android || 'Android 5+';
+    $('sReq').textContent = d.min_android || A.req;
     $('sDate').textContent = shortDate(d.date);
     if(d.date) $('year').textContent = String(d.date).slice(0,4);
 
-    if(d.previous_apk && d.previous_version){
-      var p = $('prev'); p.href = d.previous_apk; p.textContent = 'تحتاج الإصدار السابق ' + d.previous_version + '؟';
-      p.classList.remove('hide');
-    }
-    if(d.downloader_code){ $('codeNum').textContent = d.downloader_code; $('codeBox').classList.remove('hide'); }
+    var p = $('prev');
+    if(d.previous_apk && d.previous_version){ p.href = d.previous_apk; p.textContent = 'تحتاج الإصدار السابق ' + d.previous_version + '؟'; p.classList.remove('hide'); }
+    else p.classList.add('hide');
 
+    $('feats').innerHTML = A.feats.map(function(f){
+      return '<div class="feat"><div class="fi" aria-hidden="true">' + f[0] + '</div><div class="ft">' + esc(f[1]) + '</div><div class="fd">' + esc(f[2]) + '</div></div>';
+    }).join('');
+
+    $('instTitle').textContent = A.instTitle;
+    $('instSub').textContent = A.instSub;
+    $('codeBox').classList.toggle('hide', !(app === 'tv' && d.downloader_code));
+    if(app === 'tv' && d.downloader_code) $('codeNum').textContent = d.downloader_code;
+    $('steps').innerHTML = A.steps.map(function(s, i){
+      return '<div class="step"><div class="num">' + (i + 1) + '</div><div class="st">' + esc(s[0]) + '</div><div class="sd">' + esc(s[1]) + '</div></div>';
+    }).join('');
+    $('instNote').innerHTML = A.note;
+
+    var ch = d.changes || [];
+    $('news').classList.toggle('hide', !ready && !ch.length);
     $('newsTitle').textContent = v ? 'تحديث ' + v : 'آخر التحديثات';
     $('newsDate').textContent = fmtDate(d.date);
     $('newsDate').classList.toggle('hide', !d.date);
-    var ch = d.changes || [];
     $('changes').innerHTML = ch.length ? ch.map(item).join('') : '<div class="note">لا توجد تفاصيل لهذا الإصدار.</div>';
-
     var h = (d.history || []).filter(function(x){ return x && x.changes && x.changes.length; });
     $('history').innerHTML = h.map(function(x){
       return '<details class="old"><summary><span>الإصدار ' + esc(x.version_name || '') + '</span><span style="color:var(--muted);font-weight:400;font-size:13px">' + esc(fmtDate(x.date)) + '</span></summary>' +
@@ -390,28 +580,73 @@
         (x.apk ? '<div class="vdl"><a href="' + esc(x.apk) + '" download>' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>' +
           'تحميل الإصدار <bdi>' + esc(x.version_name || '') + '</bdi>' + (x.size_mb ? ' · <bdi dir="ltr">' + esc(x.size_mb) + ' MB</bdi>' : '') + '</a>' +
-          '<small>لتثبيت إصدار أقدم احذف التطبيق الحالي أولاً، فأندرويد لا يسمح بالتثبيت فوق إصدار أحدث. ويُحذف معه ما حُفظ على الجهاز فقط (السجل غير المتزامن والإعدادات).</small></div>' : '') +
+          '<small>لتثبيت إصدار أقدم احذف التطبيق الحالي أولاً، فأندرويد لا يسمح بالتثبيت فوق إصدار أحدث. ويُحذف معه ما حُفظ على الجهاز فقط.</small></div>' : '') +
         '</div></details>';
     }).join('');
 
     tour(d);
 
-    var faq = (d.faq && d.faq.length) ? d.faq.map(function(x){ return [x.q, x.a]; }) : FAQ;
-    $('faq').innerHTML = faq.map(function(x){ return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
+    // الأسئلة: المشتركة ثم الخاصة بالتطبيق
+    var D0 = DATA || {};
+    var common = (D0.faq_common && D0.faq_common.length) ? D0.faq_common.map(function(x){ return [x.q, x.a]; }) : FAQ_COMMON;
+    var own = (d.faq && d.faq.length) ? d.faq.map(function(x){ return [x.q, x.a]; }) : A.faq;
+    $('faq').innerHTML = own.concat(common).map(function(x){ return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
 
-    if(d.sha256){ $('sha').textContent = 'SHA-256 (v' + v + '): ' + d.sha256; $('sha').classList.remove('hide'); }
+    var o = app === 'tv' ? 'phone' : 'tv';
+    $('otherIcon').innerHTML = DEV[o];
+    $('otherTitle').textContent = APPS[app].other[0];
+    $('otherDesc').textContent = APPS[app].other[1];
 
-    counter(code, d);
+    if(d.sha256){ $('sha').textContent = 'SHA-256 (' + A.name + ' v' + v + '): ' + d.sha256; $('sha').classList.remove('hide'); }
+    else $('sha').classList.add('hide');
+
+    counter();
   }
 
+  // ── المبدّل ──
+  function setSwitch(){
+    var s = $('switch'); s.setAttribute('data-app', app);
+    Array.prototype.forEach.call(s.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-app') === app ? 'true' : 'false'); });
+  }
+  function hint(why){
+    var el = $('detect');
+    if(why !== 'device'){ el.classList.add('hide'); return; }
+    var o = app === 'tv' ? 'phone' : 'tv';
+    $('detectText').textContent = why === 'device' ? (app === 'tv' ? 'يبدو أنك على تلفاز' : 'يبدو أنك على هاتف') : 'تطبيق التلفاز';
+    $('detectBtn').textContent = o === 'phone' ? 'أريد تطبيق الهاتف' : 'أريد تطبيق التلفاز';
+    el.classList.remove('hide');
+  }
+  function go(a, user){
+    if(a === app && DATA) return;
+    if(user){ try{ localStorage.setItem('cmx_app', a); }catch(e){} }
+    var view = $('view');
+    view.classList.add('out');
+    setTimeout(function(){
+      app = a; setSwitch(); $('detect').classList.add('hide'); render();
+      try{ history.replaceState(null, '', location.pathname + location.search.replace(/([?&])app=(tv|phone)&?/, '$1').replace(/[?&]$/, '') + (a === 'phone' ? '#phone' : '#tv')); }catch(e){}
+      view.classList.remove('out');
+      if(user && window.scrollY > 200) window.scrollTo(0, 0);
+    }, 220);
+  }
+  Array.prototype.forEach.call($('switch').querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ go(b.getAttribute('data-app'), true); });
+  });
+  $('detectBtn').addEventListener('click', function(){ go(app === 'tv' ? 'phone' : 'tv', true); });
+  $('other').addEventListener('click', function(){ go(app === 'tv' ? 'phone' : 'tv', true); });
+  $('brand').addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); });
+  window.addEventListener('scroll', function(){ $('top').classList.toggle('scrolled', window.scrollY > 8); }, { passive:true });
+
   // ── جولة في التطبيق ──
-  // الصور من site.json: { src, caption, section } — section يحدده لوحة CineMax Admin. بلا section → «صور أخرى».
-  // الترتيب: shot_sections من site.json إن وُجدت، ثم الترتيب الافتراضي، ثم أي قسم جديد بحسب ظهوره.
-  var ORDER = ['الرئيسية','رمضان','البحث','صفحة العمل','المشغّل','الأقسام','مكتبتي','الإعدادات'];
+  // الصور من site.json: { src, caption, section }. بلا section → «صور أخرى».
   function tour(d){
+    if(tourApi){ tourApi.destroy(); tourApi = null; }
     var list = (d.shots || []).filter(function(s){ return s && s.src; });
+    $('shots').classList.toggle('hide', !list.length);
     if(!list.length) return;
-    var order = [].concat(d.shot_sections || [], ORDER), groups = [], byName = {};
+    var portrait = app === 'phone';
+    $('tourStage').classList.toggle('portrait', portrait);
+    $('tourThumbs').classList.toggle('portrait', portrait);
+    var order = [].concat(APPS[app].sections, d.shot_sections || []), groups = [], byName = {};
     list.forEach(function(s, n){
       var name = String(s.section || '').trim() || 'صور أخرى';
       if(!byName[name]){
@@ -423,22 +658,18 @@
     groups.sort(function(a, b){ return a.rank - b.rank; });
 
     var tabsEl = $('tourTabs'), screen = $('tourScreen'), thumbs = $('tourThumbs'), dots = $('tourDots');
-    var layers = [$('tourA'), $('tourB')], front = 0, g = 0, i = 0, token = 0, started = false;
+    var layers = [$('tourA'), $('tourB')], front = 0, g = 0, i = 0, token = 0, started = false, alive = true;
     var smooth = 'scrollBehavior' in document.documentElement.style;
+    layers.forEach(function(l){ l.classList.remove('on'); l.removeAttribute('src'); });
 
     tabsEl.innerHTML = groups.map(function(gr, n){
-      return '<button class="tab" role="tab" id="tab' + n + '" aria-selected="false" data-g="' + n + '">' + esc(gr.name) + '<span class="n">' + gr.items.length + '</span></button>';
+      return '<button class="tab" role="tab" aria-selected="' + (n === 0) + '" data-g="' + n + '">' + esc(gr.name) + '<span class="n">' + gr.items.length + '</span></button>';
     }).join('');
     tabsEl.classList.toggle('hide', groups.length < 2);
-    tabsEl.addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('.tab') : null; if(!b) return;
-      var n = +b.getAttribute('data-g'); if(n !== g || !started) pick(n, 0);
-    });
 
     function cur(){ return groups[g].items; }
     function caption(s){ return s.caption || groups[g].name; }
     function reveal(el){ if(!el) return; try{ if(smooth) el.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }); }catch(e){} }
-
     function pick(n, k){
       g = n; i = k; started = true;
       Array.prototype.forEach.call(tabsEl.children, function(b, m){ b.setAttribute('aria-selected', m === g ? 'true' : 'false'); });
@@ -451,13 +682,12 @@
       $('tourPrev').disabled = $('tourNext').disabled = items.length < 2;
       show(k);
     }
-
     function show(k){
       var items = cur(), n = items.length; i = (k % n + n) % n;
       var s = items[i], my = ++token, back = layers[1 - front], top = layers[front];
       var slow = setTimeout(function(){ if(my === token) screen.classList.add('loading'); }, 150);
       back.onload = back.onerror = function(){
-        if(my !== token) return;
+        if(my !== token || !alive) return;
         clearTimeout(slow); screen.classList.remove('loading');
         back.classList.add('on'); top.classList.remove('on'); front = 1 - front;
       };
@@ -468,121 +698,133 @@
       Array.prototype.forEach.call(thumbs.children, function(t, m){ t.classList.toggle('on', m === i); });
       Array.prototype.forEach.call(dots.children, function(t, m){ t.classList.toggle('on', m === i); });
       reveal(thumbs.children[i]);
-      // تجهيز الصورتين المجاورتين مسبقاً: التنقل فوري
-      [i + 1, i - 1].forEach(function(m){ var p = items[(m % n + n) % n]; if(p && p !== s){ var im = new Image(); im.src = p.src; } });
+      [i + 1, i - 1].forEach(function(m){ var q = items[(m % n + n) % n]; if(q && q !== s){ var im = new Image(); im.src = q.src; } });
       if($('lb').classList.contains('open')) lbFill();
     }
     function step(dir){ if(cur().length > 1) show(i + dir); }
 
-    thumbs.addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('.thumb') : null; if(b) show(+b.getAttribute('data-i'));
-    });
-    $('tourNext').addEventListener('click', function(e){ e.stopPropagation(); step(1); });
-    $('tourPrev').addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
+    // المستمعات تُسجَّل مرة واحدة وتنادي التطبيق الحالي
+    TOUR.step = step; TOUR.show = show; TOUR.open = function(){ lbOpen(); };
+    TOUR.tab = function(n){ if(n !== g || !started) pick(n, 0); };
+    TOUR.fill = lbFill;
+    function lbFill(){ var s = cur()[i]; $('lbImg').src = s.src; $('lbImg').alt = caption(s); $('lbCap').textContent = caption(s) + (cur().length > 1 ? '  ·  ' + (i + 1) + ' / ' + cur().length : ''); }
+    function lbOpen(){ lbFill(); $('lb').classList.add('open'); document.body.style.overflow = 'hidden'; $('lbPrev').disabled = $('lbNext').disabled = cur().length < 2; setTimeout(function(){ $('lbX').focus(); }, 30); }
 
+    var io = null;
+    if('IntersectionObserver' in window){
+      io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); if(!started) pick(0, 0); } }, { rootMargin:'400px' });
+      io.observe($('shots'));
+    } else pick(0, 0);
+    tourApi = { destroy: function(){ alive = false; token++; if(io) io.disconnect(); } };
+  }
+  var TOUR = { step:function(){}, show:function(){}, open:function(){}, tab:function(){}, fill:function(){} };
+  (function(){
+    var screen = $('tourScreen'), thumbs = $('tourThumbs'), lb = $('lb');
+    $('tourTabs').addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.tab') : null; if(b) TOUR.tab(+b.getAttribute('data-g')); });
+    thumbs.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.thumb') : null; if(b) TOUR.show(+b.getAttribute('data-i')); });
+    $('tourNext').addEventListener('click', function(e){ e.stopPropagation(); TOUR.step(1); });
+    $('tourPrev').addEventListener('click', function(e){ e.stopPropagation(); TOUR.step(-1); });
     // اتجاه عربي: السهم الأيسر = التالية. Enter = تكبير
     screen.addEventListener('keydown', function(e){
       var k = e.key || e.keyCode;
-      if(k === 'ArrowLeft' || k === 37){ step(1); e.preventDefault(); }
-      else if(k === 'ArrowRight' || k === 39){ step(-1); e.preventDefault(); }
-      else if((k === 'Enter' || k === 13 || k === ' ') && e.target === screen){ lbOpen(); e.preventDefault(); }
+      if(k === 'ArrowLeft' || k === 37){ TOUR.step(1); e.preventDefault(); }
+      else if(k === 'ArrowRight' || k === 39){ TOUR.step(-1); e.preventDefault(); }
+      else if((k === 'Enter' || k === 13 || k === ' ') && e.target === screen){ TOUR.open(); e.preventDefault(); }
     });
-
-    // سحب باللمس (الهاتف): يميناً = التالية، يساراً = السابقة
     var x0 = null, y0 = 0, swiped = false;
     screen.addEventListener('touchstart', function(e){ var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; swiped = false; }, { passive:true });
     screen.addEventListener('touchend', function(e){
       if(x0 === null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3){ swiped = true; step(dx > 0 ? 1 : -1); }
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3){ swiped = true; TOUR.step(dx > 0 ? 1 : -1); }
     });
     screen.addEventListener('click', function(e){
       if(swiped){ swiped = false; return; }
       if(e.target.closest && e.target.closest('.nav')) return;
-      lbOpen();
+      TOUR.open();
     });
-
-    // ملء الشاشة
-    var lb = $('lb');
-    function lbFill(){ var s = cur()[i]; $('lbImg').src = s.src; $('lbImg').alt = caption(s); $('lbCap').textContent = caption(s) + (cur().length > 1 ? '  ·  ' + (i + 1) + ' / ' + cur().length : ''); }
-    function lbOpen(){ lbFill(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('lbPrev').disabled = $('lbNext').disabled = cur().length < 2; setTimeout(function(){ $('lbX').focus(); }, 30); }
     function lbClose(){ lb.classList.remove('open'); document.body.style.overflow = ''; screen.focus(); }
     $('lbX').addEventListener('click', lbClose);
-    $('lbNext').addEventListener('click', function(){ step(1); });
-    $('lbPrev').addEventListener('click', function(){ step(-1); });
+    $('lbNext').addEventListener('click', function(){ TOUR.step(1); });
+    $('lbPrev').addEventListener('click', function(){ TOUR.step(-1); });
     lb.addEventListener('click', function(e){ if(e.target === lb) lbClose(); });
     document.addEventListener('keydown', function(e){
       if(!lb.classList.contains('open')) return;
       var k = e.key || e.keyCode;
       if(k === 'Escape' || k === 27 || k === 'Backspace' || k === 8){ lbClose(); e.preventDefault(); }
-      else if(k === 'ArrowLeft' || k === 37){ step(1); e.preventDefault(); }
-      else if(k === 'ArrowRight' || k === 39){ step(-1); e.preventDefault(); }
+      else if(k === 'ArrowLeft' || k === 37){ TOUR.step(1); e.preventDefault(); }
+      else if(k === 'ArrowRight' || k === 39){ TOUR.step(-1); e.preventDefault(); }
     });
     var lx = null;
     lb.addEventListener('touchstart', function(e){ lx = e.touches[0].clientX; }, { passive:true });
-    lb.addEventListener('touchend', function(e){ if(lx === null) return; var dx = e.changedTouches[0].clientX - lx; lx = null; if(Math.abs(dx) > 50) step(dx > 0 ? 1 : -1); });
+    lb.addEventListener('touchend', function(e){ if(lx === null) return; var dx = e.changedTouches[0].clientX - lx; lx = null; if(Math.abs(dx) > 50) TOUR.step(dx > 0 ? 1 : -1); });
+  })();
 
-    $('shots').classList.remove('hide');
-    // الصور تُحمَّل عند الاقتراب من القسم فقط (لا تبطئ فتح الصفحة على التلفاز)
-    if('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); if(!started) pick(0, 0); } }, { rootMargin:'400px' });
-      io.observe($('shots'));
-      Array.prototype.forEach.call(tabsEl.children, function(b, m){ b.setAttribute('aria-selected', m === 0 ? 'true' : 'false'); });
-    } else pick(0, 0);
+  // ── عدّاد التحميل (Supabase — الرابط والمفتاح العام من site.json، تضبطهما لوحة CineMax Admin) ──
+  // التلفاز: كما كان. الهاتف: عمود app='phone' (بعد ملف supabase_phone_downloads.sql) — وإن لم يُشغَّل بعد يظهر «—» فقط.
+  var cnt = { url:'', H:null };
+  function showCount(){
+    if(!cnt.url){ $('count').textContent = '—'; return; }
+    var a = app, fn = a === 'phone' ? 'cmx_download_count_app' : 'cmx_download_count';
+    var body = a === 'phone' ? '{"p_app":"phone"}' : '{}';
+    $('count').textContent = '…';
+    fetch(cnt.url + '/rest/v1/rpc/' + fn, { method:'POST', headers:cnt.H, body:body, cache:'no-store' })
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(n){ if(a === app) $('count').textContent = Number(n || 0).toLocaleString('en-US'); })
+      .catch(function(){ if(a === app) $('count').textContent = '—'; });
   }
-
-  // عدّاد التحميل (Supabase — الرابط والمفتاح العام من site.json، تضبطهما لوحة CineMax Admin)
-  // المفتاح العام يستطيع «إضافة تحميل» وقراءة «العدد» فقط. الضغطات المتكررة في نفس الزيارة تُحسب مرة واحدة.
-  function counter(code, d){
-    var url = d && d.stats_url, key = d && d.stats_key;
-    if(!url || !key){ $('count').textContent = '—'; return; }
-    url = String(url).replace(/\/+$/, '');
-    var H = { 'apikey': key, 'Content-Type': 'application/json' };   // مفاتيح Supabase الجديدة: apikey فقط
-    var show = function(){
-      fetch(url + '/rest/v1/rpc/cmx_download_count', { method:'POST', headers:H, body:'{}', cache:'no-store' })
-        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(function(n){ $('count').textContent = Number(n || 0).toLocaleString('en-US'); })
-        .catch(function(){ $('count').textContent = '—'; });
-    };
-    show();
-    $('btnDl').addEventListener('click', function(){
-      // كل متصفح يُحسب مرة واحدة لكل إصدار (لا مرة في كل زيارة): رقم عشوائي مجهول يبقى في المتصفح،
-      // والسيرفر يرفض تكرار (الرقم، الإصدار) حتى لو مُسح التخزين وأُعيد الرقم نفسه
-      var once = 'cmx_dl_' + (code || 0), cid = '', kind = 'new';
-      // «تحديث» أم «جديد»؟ — جاء من إشعار التحديث داخل التطبيق (?u=1)، أو حمّل هذا المتصفح إصداراً آخر من قبل
-      if(/[?&]u=1(&|$)/.test(location.search)) kind = 'update';
-      try{
-        if(localStorage.getItem(once)) return;
-        for(var i = 0; i < localStorage.length; i++){
-          var key = localStorage.key(i) || '';
-          if(/^cmx_dl_\d+$/.test(key) && key !== once) kind = 'update';
-        }
-        cid = localStorage.getItem('cmx_cid') || '';
-        if(!cid){
-          var r = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(r);
-          cid = Array.prototype.map.call(r, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
-          localStorage.setItem('cmx_cid', cid);
-        }
-        localStorage.setItem(once, '1');
-      }catch(e){}
-      var h = {}; for(var k in H) h[k] = H[k]; h['Prefer'] = 'return=minimal';
-      var row = { version_code: code ? Number(code) : null, kind: kind };
-      if(cid) row.client_id = cid;
-      try{
-        fetch(url + '/rest/v1/downloads', { method:'POST', headers:h, keepalive:true,
-          body: JSON.stringify(row) })
-          .then(function(){ setTimeout(show, 600); }).catch(function(){});
-      }catch(e){}
-    });
+  function counter(){
+    var d0 = DATA || {};
+    if(d0.stats_url && d0.stats_key && !cnt.url){
+      cnt.url = String(d0.stats_url).replace(/\/+$/, '');
+      cnt.H = { 'apikey': d0.stats_key, 'Content-Type': 'application/json' };
+    }
+    showCount();
   }
+  $('btnDl').addEventListener('click', function(e){
+    if($('btnDl').getAttribute('aria-disabled') === 'true'){ e.preventDefault(); return; }
+    if(!cnt.url) return;
+    var a = app, code = appData(a).version_code || '';
+    // كل متصفح يُحسب مرة واحدة لكل إصدار (لا مرة في كل زيارة): رقم عشوائي مجهول يبقى في المتصفح
+    var pre = a === 'phone' ? 'cmx_dlp_' : 'cmx_dl_';
+    var once = pre + (code || 0), cid = '', kind = 'new';
+    if(/[?&]u=1(&|$)/.test(location.search)) kind = 'update';
+    try{
+      if(localStorage.getItem(once)) return;
+      var re = a === 'phone' ? /^cmx_dlp_\d+$/ : /^cmx_dl_\d+$/;
+      for(var i = 0; i < localStorage.length; i++){
+        var key = localStorage.key(i) || '';
+        if(re.test(key) && key !== once) kind = 'update';
+      }
+      cid = localStorage.getItem('cmx_cid') || '';
+      if(!cid){
+        var r = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(r);
+        cid = Array.prototype.map.call(r, function(x){ return ('0' + x.toString(16)).slice(-2); }).join('');
+        localStorage.setItem('cmx_cid', cid);
+      }
+      localStorage.setItem(once, '1');
+    }catch(err){}
+    var h = {}; for(var k in cnt.H) h[k] = cnt.H[k]; h['Prefer'] = 'return=minimal';
+    var row = { version_code: code ? Number(code) : null, kind: kind };
+    if(a === 'phone') row.app = 'phone';
+    if(cid) row.client_id = cid;
+    try{
+      fetch(cnt.url + '/rest/v1/downloads', { method:'POST', headers:h, keepalive:true, body: JSON.stringify(row) })
+        .then(function(){ setTimeout(showCount, 600); }).catch(function(){});
+    }catch(err){}
+  });
 
+  // ── البداية ──
+  var start = initialApp();
+  app = start.app; setSwitch(); hint(start.why);
+  function boot(d){ DATA = d || {}; render(); }
   // البيانات من site.json (يُحدَّث من لوحة CineMax Admin) — وإن تعذّر يبقى زر التحميل يعمل
   fetch('site.json?t=' + Date.now(), { cache:'no-store' })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(render)
-    .catch(function(){ render({}); });
+    .then(boot)
+    .catch(function(){ boot({}); });
 
   // التركيز على زر التحميل فوراً (لتطبيق Downloader والريموت)
-  setTimeout(function(){ try{ $('btnDl').focus({ preventScroll:true }); }catch(e){ $('btnDl').focus(); } }, 300);
+  if(device === 'tv') setTimeout(function(){ try{ $('btnDl').focus({ preventScroll:true }); }catch(e){ $('btnDl').focus(); } }, 300);
 })();
 </script>
 </body>
