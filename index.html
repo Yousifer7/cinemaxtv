@@ -787,7 +787,9 @@
     // كل متصفح يُحسب مرة واحدة لكل إصدار (لا مرة في كل زيارة): رقم عشوائي مجهول يبقى في المتصفح
     var pre = a === 'phone' ? 'cmx_dlp_' : 'cmx_dl_';
     var once = pre + (code || 0), cid = '', kind = 'new';
-    if(/[?&]u=1(&|$)/.test(location.search)) kind = 'update';
+    // u=1 يعني «جئت من إشعار تحديث» لتطبيق واحد: الهاتف إن كان في الرابط #phone أو app=phone، وإلا التلفاز.
+    // من فتح إشعار التلفاز ثم حمّل تطبيق الهاتف شخص جديد في الهاتف، لا تحديث
+    if(/[?&]u=1(&|$)/.test(location.search) && a === (/[?&#]app=phone\b|#phone\b/.test(location.search + location.hash) ? 'phone' : 'tv')) kind = 'update';
     try{
       if(localStorage.getItem(once)) return;
       var re = a === 'phone' ? /^cmx_dlp_\d+$/ : /^cmx_dl_\d+$/;

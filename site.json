@@ -444,7 +444,7 @@
     "size_mb": "16.6",
     "min_android": "Android 8+",
     "apk": "CineMaxPhone.apk",
-    "sha256": "9b8f3c84d65633576c752085e3b9205b6c83860cbc38beafd8f8fa5e4bdcadc4",
+    "sha256": "6188f52b345cb88ee9bbee4086a7852d07996fa41574f57072df37fec0c03bb8",
     "changes": [
       {
         "type": "new",
