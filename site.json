@@ -5,7 +5,7 @@
   "size_mb": "9.4",
   "min_android": "Android 5+",
   "apk": "CineMaxTV.apk",
-  "sha256": "7552e39c74890c16e14cb331bc97df8827e7d91cf43fc87244a220a57ab84600",
+  "sha256": "4962683889ba1e15f3aa4af453227ea57c3486c2baf7e3986de92fb261743635",
   "downloader_code": "7002557",
   "changes": [
     {
@@ -444,7 +444,7 @@
     "size_mb": "16.6",
     "min_android": "Android 8+",
     "apk": "CineMaxPhone.apk",
-    "sha256": "75cd64d34a7c675ffa879cb64dd24ff8e3e50ca367cb9004ab3de7d86fd416f8",
+    "sha256": "9bb774fccde910ffe5958295237ccbf35cb908acfbe4a2e4c18b26f86c2c5dad",
     "changes": [
       {
         "type": "new",
