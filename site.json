@@ -2,10 +2,10 @@
   "version_name": "4.1",
   "version_code": 7,
   "date": "2026-12-31",
-  "size_mb": "8.9",
+  "size_mb": "9.4",
   "min_android": "Android 5+",
   "apk": "CineMaxTV.apk",
-  "sha256": "b3162e015ad3fbd84cdcc4237eed049353947c20068f59a91914cbaaf02256c7",
+  "sha256": "218885fb50f78919a2f6be99b7892ca6b4d78e5fd6e4642f31475f4c1f9d468b",
   "downloader_code": "7002557",
   "changes": [
     {
@@ -441,10 +441,10 @@
     "version_name": "1.0",
     "version_code": 1,
     "date": "2026-12-31",
-    "size_mb": "16.3",
+    "size_mb": "16.6",
     "min_android": "Android 8+",
     "apk": "CineMaxPhone.apk",
-    "sha256": "4de064d261e7ced971822b0f90a3686ca2de23a7fe7283a61051482e53fe8459",
+    "sha256": "9b8f3c84d65633576c752085e3b9205b6c83860cbc38beafd8f8fa5e4bdcadc4",
     "changes": [
       {
         "type": "new",
